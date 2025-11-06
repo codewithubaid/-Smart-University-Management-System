@@ -1,0 +1,37 @@
+package models;
+
+// Abstract Class: defines structure for all courses
+public abstract class Course {
+    // Encapsulation
+    private String courseCode;
+    private String title;
+    private int credits;
+    private int capacity;
+    private Faculty instructor;
+
+    // Constructor
+    public Course(String code, String title, int credits, int capacity, Faculty instructor) {
+        this.courseCode = code;
+        this.title = title;
+        this.credits = credits;
+        this.capacity = capacity;
+        this.instructor = instructor;
+    }
+
+    // Abstract methods (must be overridden in subclasses)
+    public abstract void calculateFinalGrade();
+    public abstract void checkPrerequisites();
+    public abstract void generateSyllabus();
+
+    // Encapsulation - Getters
+    public String getCourseCode() { return courseCode; }
+    public String getTitle() { return title; }
+    public int getCredits() { return credits; }
+    public int getCapacity() { return capacity; }
+
+    // Regular Method
+    public void displayCourseInfo() {
+        System.out.println("Course: " + title + " (" + courseCode + ")");
+        System.out.println("Credits: " + credits + ", Capacity: " + capacity);
+    }
+}

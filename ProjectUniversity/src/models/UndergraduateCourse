@@ -1,0 +1,26 @@
+package models;
+
+// Inherits Course and provides implementation for abstract methods
+public class UndergraduateCourse extends Course {
+
+    // Constructor
+    public UndergraduateCourse(String code, String title, int credits, int capacity, Faculty instructor) {
+        super(code, title, credits, capacity, instructor);
+    }
+
+    // @Override means this method replaces the abstract one from parent
+    @Override
+    public void calculateFinalGrade() {
+        System.out.println("Calculating final grade for undergraduate course...");
+    }
+
+    @Override
+    public void checkPrerequisites() {
+        System.out.println("Checking prerequisites for undergraduate course...");
+    }
+
+    @Override
+    public void generateSyllabus() {
+        System.out.println("Generating syllabus for undergraduate course...");
+    }
+}

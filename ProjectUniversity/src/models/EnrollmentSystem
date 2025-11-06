@@ -1,0 +1,18 @@
+package systems;
+
+import models.Student;
+import models.Course;
+
+// Handles enrollment actions between Student and Course
+public class EnrollmentSystem {
+
+    public void enrollStudentInCourse(Student s, Course c) {
+        System.out.println("Enrolling " + s.getName() + " in course " + c.getTitle());
+        s.enrollInCourse(c); // Student method is called here
+    }
+
+    public void dropStudentFromCourse(Student s, Course c) {
+        System.out.println("Dropping " + s.getName() + " from course " + c.getTitle());
+        s.dropCourse(c); // Student method is called here
+    }
+}
