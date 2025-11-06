@@ -1,0 +1,15 @@
+abstract class Person {
+    String name;
+    int id;
+    String email;
+    int phone;
+
+    abstract void register();
+    abstract void login();
+    abstract void getPremisions();
+    abstract void calculateFees();
+    abstract void calculateFees();
+
+}
+
+
