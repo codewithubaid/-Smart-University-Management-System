@@ -1,0 +1,26 @@
+package models;
+
+import interfaces.Researchable;
+
+public class PhDStudent extends GraduateStudent implements Researchable {
+
+    public PhDStudent(String id, String name, String email, String phone, Faculty advisor) {
+        super(id, name, email, phone, advisor);
+    }
+
+    public void publishPaper() {
+        System.out.println("Publishing research paper...");
+    }
+
+    public void conductResearch() {
+        System.out.println("Conducting advanced research...");
+    }
+
+    public void applyForGrant() {
+        System.out.println("Applying for research grant...");
+    }
+
+    public String getRole() {
+        return "PhD Student";
+    }
+}

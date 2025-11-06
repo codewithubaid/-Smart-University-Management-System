@@ -1,0 +1,34 @@
+package models;
+
+import interfaces.Teachable;
+import interfaces.Payable;
+
+public class Faculty extends Person implements Teachable, Payable {
+    private double salary;
+    private String subject;
+
+    public Faculty(String id, String name, String email, String phone, double salary, String subject) {
+        super(id, name, email, phone);
+        this.salary = salary;
+        this.subject = subject;
+    }
+
+    // Abstract methods from Person
+    public void register() { System.out.println("Faculty registered."); }
+    public void login() { System.out.println("Faculty login successful."); }
+    public String getPermissions() { return "Faculty permissions: teach, grade, research."; }
+    public String getRole() { return "Faculty"; }
+    public void displayDashboard() {
+        System.out.println("Faculty Dashboard: Teaching subject - " + subject);
+    }
+
+    // Teachable interface
+    public void teach(Course c) { System.out.println(getName() + " is teaching " + c.getTitle()); }
+    public void assignGrades() { System.out.println(getName() + " assigned grades."); }
+    public void holdOfficeHours() { System.out.println(getName() + " is holding office hours."); }
+
+    // Payable interface
+    public void processPayment() { System.out.println("Faculty salary processed."); }
+    public void generateInvoice() { System.out.println("Faculty salary slip generated."); }
+    public void getFinancialSummary() { System.out.println("Faculty financial summary displayed."); }
+}

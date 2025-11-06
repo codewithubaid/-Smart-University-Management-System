@@ -1,0 +1,31 @@
+package models;
+// Abstract Class: base for all persons
+public abstract class Person {
+    private String id;
+    private String name;
+    private String email;
+    private String phone;
+
+    // Constructor
+    public Person(String id, String name, String email, String phone) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.phone = phone;
+    }
+
+    // Abstract methods
+    public abstract void register();
+    public abstract void login();
+    public abstract String getPermissions();
+    public abstract String getRole();
+    public abstract void displayDashboard();
+
+    // Encapsulation: Getters and Setters
+    public String getName() { return name; }
+    public String getId() { return id; }
+    public String getEmail() { return email; }
+    public void setEmail(String e) { email = e; }
+    public String getPhone() { return phone; }
+    public void setPhone(String p) { phone = p; }
+}

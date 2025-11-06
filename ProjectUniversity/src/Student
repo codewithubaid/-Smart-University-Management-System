@@ -1,6 +1,0 @@
-Package Person;
-
-public class Student extends Person{
-    private double gpa;
-    private String T
-}

@@ -1,0 +1,16 @@
+package models;
+
+public class TechnicalStaff extends Staff {
+
+    public TechnicalStaff(String id, String name, String email, String phone, double salary) {
+        super(id, name, email, phone, "Technical Staff", salary);
+    }
+
+    public String getRole() {
+        return "Technical Staff";
+    }
+
+    public void maintainSystems() {
+        System.out.println("Technical staff maintaining IT systems...");
+    }
+}

@@ -1,0 +1,50 @@
+package models;
+import interfaces.Enrollable;
+import interfaces.Payable;
+
+
+public class Student extends Person implements Enrollable, Payable {
+
+    // Encapsulated attributes
+    private double gpa;
+    private String[] enrolledCourses;  // Array to store enrolled courses
+    private int courseCount;          
+
+    // Constructor
+    public Student(String id, String name, String email, String phone) {
+        super(id, name, email, phone);
+        enrolledCourses = new String[5];
+        courseCount = 0;
+    }
+
+    // Abstract methods from Person
+    public void register() {
+        System.out.println("Student registered successfully.");
+    }
+
+    public void login() {
+        System.out.println("Student login successful.");
+    }
+
+    public String getPermissions() {
+        return "Student portal access: enrollment, grades, and payment.";
+    }
+
+    public String getRole() {
+        return "Student";
+    }
+
+    public void displayDashboard() {
+        System.out.println("Welcome to the Student Dashboard!");
+        System.out.println("Total Enrolled Courses: " + courseCount);
+    }
+
+    // Interface: Enrollable
+    public void enrollInCourse(Course c){
+        if(courseCount < enrolledCourses.length){
+            enrolledCourses[courseCount++] = c;
+            System.out.println("Enrolled in course: " + c.getCourseName());
+        } else {
+            System.out.println("Enrollment limit reached.");
+        }
+    }
