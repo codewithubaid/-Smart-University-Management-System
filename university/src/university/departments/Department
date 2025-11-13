@@ -1,0 +1,55 @@
+package university.departments;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import university.persons.Faculty;
+import university.courses.Course;
+
+/**
+ * Department has-a Budget (composition) and aggregates Faculty & Courses.
+ */
+public class Department {
+    private final String id;
+    private final String name;
+    private final Budget budget;               // composition
+    private final List<Faculty> faculties = new ArrayList<>(); // aggregation
+    private final List<Course> offeredCourses = new ArrayList<>();
+
+    public Department(String id, String name, double initialBudget) {
+        this.id = id;
+        this.name = name;
+        this.budget = new Budget(initialBudget);
+    }
+
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public Budget getBudget() { return budget; }
+
+    public void addFaculty(Faculty f) {
+        if (f == null) return;
+        if (!faculties.contains(f)) faculties.add(f);
+    }
+
+    public void removeFaculty(Faculty f) {
+        faculties.remove(f);
+    }
+
+    public List<Faculty> getFaculties() { return Collections.unmodifiableList(faculties); }
+
+    public void offerCourse(Course c) {
+        if (c == null) return;
+        if (!offeredCourses.contains(c)) offeredCourses.add(c);
+    }
+
+    public List<Course> getOfferedCourses() { return Collections.unmodifiableList(offeredCourses); }
+
+    // allocate from department budget
+    public boolean allocateFunds(double amount) {
+        boolean ok = budget.spend(amount);
+        if (ok) System.out.println("Department " + name + " allocated " + amount);
+        else System.out.println("Department " + name + " insufficient budget for " + amount);
+        return ok;
+    }
+}

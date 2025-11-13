@@ -1,0 +1,20 @@
+package university.persons;
+
+/**
+ * Lecturer: teaching-focused
+ */
+public class Lecturer extends Faculty {
+    public Lecturer(String name, String id, String email, String phone, double salary) {
+        super(name, id, email, phone, salary);
+    }
+
+    @Override
+    public String getRole() {
+        return "Lecturer";
+    }
+
+    @Override
+    public void holdOfficeHours() {
+        System.out.println(getName() + " (Lecturer) holds weekly Q&A.");
+    }
+}

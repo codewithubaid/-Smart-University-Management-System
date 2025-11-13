@@ -1,0 +1,57 @@
+package university.courses;
+
+import university.persons.Student;
+import java.util.List;
+
+/**
+ * Undergraduate course implementation.
+ * Simple logic: allow all students unless prerequisite missing.
+ */
+public class UndergraduateCourse extends Course {
+    public UndergraduateCourse(String courseCode, String title, int credits, int capacity, Syllabus syllabus) {
+        super(courseCode, title, credits, capacity, syllabus);
+    }
+
+    @Override
+    public double calculateFinalGrade(String studentId) {
+        // Very simple placeholder: actual system uses GradeSystem to store letter grades.
+        // Here we return a numeric mapping if available in enrolled students' transcripts.
+        for (Student s : getEnrolledStudents()) {
+            if (s.getId().equals(studentId)) {
+                String grade = s.getTranscript().getGrade(getCourseCode());
+                if (grade == null) return 0.0;
+                switch (grade.toUpperCase()) {
+                    case "A": return 95;
+                    case "A-": return 90;
+                    case "B+": return 87;
+                    case "B": return 83;
+                    case "B-": return 80;
+                    case "C+": return 77;
+                    case "C": return 73;
+                    case "D": return 65;
+                    case "F": return 50;
+                    default: return 0.0;
+                }
+            }
+        }
+        return 0.0;
+    }
+
+    @Override
+    public boolean checkPrerequisites(Student student) {
+        if (getPrerequisites().isEmpty()) return true;
+        // check student's transcript for prerequisite course codes with non-F grade
+        for (String pre : getPrerequisites()) {
+            String g = student.getTranscript().getGrade(pre);
+            if (g == null) return false;
+            if (g.equalsIgnoreCase("F")) return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String generateSyllabusText() {
+        Syllabus s = getSyllabus();
+        return "Undergraduate Syllabus for " + title + ":\n" + (s == null ? "TBD" : s.getDescription());
+    }
+}

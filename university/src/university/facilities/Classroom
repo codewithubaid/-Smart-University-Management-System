@@ -1,0 +1,12 @@
+package university.facilities;
+
+public class Classroom extends Facility {
+    private final int capacity;
+
+    public Classroom(String id, String name, int capacity) {
+        super(id, name);
+        this.capacity = Math.max(1, capacity);
+    }
+
+    public int getCapacity() { return capacity; }
+}

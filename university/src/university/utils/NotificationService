@@ -1,0 +1,9 @@
+package university.utils;
+
+import university.persons.Person;
+
+public class NotificationService {
+    public static void sendEmail(Person person, String subject, String message) {
+        System.out.println("[EMAIL to " + person.getEmail() + "] " + subject + ": " + message);
+    }
+}

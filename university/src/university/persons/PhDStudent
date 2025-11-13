@@ -1,0 +1,47 @@
+package university.persons;
+
+import university.interfaces.Researchable;
+
+/**
+ * PhD Student: Enrollable + Researchable + Payable (inherited)
+ */
+public class PhDStudent extends GraduateStudent implements Researchable {
+    private String dissertationTitle;
+
+    public PhDStudent(String name, String email, String phone) {
+        super(name, email, phone);
+    }
+
+    public void setDissertation(String title) { this.dissertationTitle = title; }
+    public String getDissertation() { return dissertationTitle; }
+
+    @Override
+    public String getRole() { return "PhD Student"; }
+
+    // Extended borrowing period / limit
+    @Override
+    public int accessLibraryLimit() { return 10; }
+
+    // Researchable implementations (simple)
+    @Override
+    public void publishPaper(String title) {
+        System.out.println(getName() + " published paper: " + title);
+    }
+
+    @Override
+    public void conductResearch(String topic) {
+        System.out.println(getName() + " conducts research on: " + topic);
+    }
+
+    @Override
+    public void applyForGrant(double amount) {
+        System.out.println(getName() + " applied for a grant of " + amount);
+    }
+
+    @Override
+    public void displayDashboard() {
+        super.displayDashboard();
+        System.out.println("Dissertation: " + (dissertationTitle == null ? "Not set" : dissertationTitle));
+        System.out.println("Research activities are available.");
+    }
+}

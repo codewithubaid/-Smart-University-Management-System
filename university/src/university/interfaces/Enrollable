@@ -1,0 +1,10 @@
+package university.interfaces;
+
+import university.courses.Course;
+import java.util.List;
+
+public interface Enrollable {
+    void enrollInCourse(Course course);
+    void dropCourse(Course course);
+    List<Course> viewSchedule();
+}

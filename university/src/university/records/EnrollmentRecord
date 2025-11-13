@@ -1,0 +1,37 @@
+package university.records;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import university.courses.Course;
+
+/**
+ * Composition: belongs to a Student; stores enrolled courses.
+ */
+public class EnrollmentRecord {
+    private final List<Course> enrolledCourses = new ArrayList<>();
+
+    public List<Course> getEnrolledCourses() {
+        return Collections.unmodifiableList(enrolledCourses);
+    }
+
+    public boolean addCourse(Course c) {
+        if (c == null) return false;
+        if (enrolledCourses.contains(c)) return false;
+        enrolledCourses.add(c);
+        return true;
+    }
+
+    public boolean removeCourse(Course c) {
+        return enrolledCourses.remove(c);
+    }
+
+    public int totalCredits() {
+        int sum = 0;
+        for (Course c : enrolledCourses) sum += c.getCredits();
+        return sum;
+    }
+
+    public void clearAll() { enrolledCourses.clear(); }
+}

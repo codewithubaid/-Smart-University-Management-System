@@ -1,0 +1,15 @@
+package university.persons;
+
+/**
+ * AssistantProfessor: lighter research load
+ */
+public class AssistantProfessor extends Faculty {
+    public AssistantProfessor(String name, String id, String email, String phone, double salary) {
+        super(name, id, email, phone, salary);
+    }
+
+    @Override
+    public String getRole() {
+        return "Assistant Professor";
+    }
+}

@@ -1,0 +1,23 @@
+package university.persons;
+
+
+public class GraduateStudent extends Student {
+    private String thesisTopic;
+    private String advisorProfessorId; // association to a Professor (by id)
+
+    public GraduateStudent(String name, String email, String phone) {
+        super(name, email, phone, "Graduate");
+    }
+
+    public void setThesisTopic(String topic) { this.thesisTopic = topic; }
+    public String getThesisTopic() { return thesisTopic; }
+
+    public void setAdvisor(String professorId) { this.advisorProfessorId = professorId; }
+    public String getAdvisor() { return advisorProfessorId; }
+
+    @Override
+    public String getRole() { return "Graduate Student"; }
+
+    @Override
+    public int accessLibraryLimit() { return 7; } // slightly higher
+}

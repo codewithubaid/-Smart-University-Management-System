@@ -1,0 +1,19 @@
+package university.persons;
+
+/**
+ * Administrator: HR-like role that can adjust salaries.
+ */
+public class Administrator extends Staff {
+    public Administrator(String name, String id, String email, String phone, double salary) {
+        super(name, id, email, phone, salary);
+    }
+
+    public void adjustSalary(Faculty faculty, double newSalary) {
+        if (faculty == null) return;
+        faculty.setSalary(newSalary); // protected setter used from same package
+        System.out.println("Administrator " + getName() + " adjusted salary for " + faculty.getName() + " to " + newSalary);
+    }
+
+    @Override
+    public String getRole() { return "Administrator"; }
+}

@@ -1,0 +1,7 @@
+package university.facilities;
+
+public class Lab extends Facility {
+    public Lab(String id, String name) {
+        super(id, name);
+    }
+}

@@ -1,0 +1,22 @@
+package university.courses;
+
+/**
+ * Simple Syllabus object. Composition: Course HAS-A Syllabus.
+ */
+public class Syllabus {
+    private final String description;
+    private final String learningOutcomes;
+
+    public Syllabus(String description, String learningOutcomes) {
+        this.description = description == null ? "" : description;
+        this.learningOutcomes = learningOutcomes == null ? "" : learningOutcomes;
+    }
+
+    public String getDescription() { return description; }
+    public String getLearningOutcomes() { return learningOutcomes; }
+
+    @Override
+    public String toString() {
+        return "Syllabus: " + (description.isEmpty() ? "N/A" : description);
+    }
+}

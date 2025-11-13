@@ -1,0 +1,28 @@
+package university.departments;
+
+/**
+ * Composition: Budget belongs to Department.
+ * Simple balance tracking with controlled access.
+ */
+public class Budget {
+    private double balance;
+
+    public Budget(double initial) {
+        this.balance = Math.max(0.0, initial);
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    // Only controlled way to spend funds
+    public boolean spend(double amount) {
+        if (amount <= 0 || amount > balance) return false;
+        balance -= amount;
+        return true;
+    }
+
+    public void addFunds(double amount) {
+        if (amount > 0) balance += amount;
+    }
+}

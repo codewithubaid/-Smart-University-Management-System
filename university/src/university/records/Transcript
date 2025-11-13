@@ -1,0 +1,33 @@
+package university.records;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Composition: Transcript belongs to a Student.
+ * Holds courseCode -> letter grade mapping.
+ */
+public class Transcript {
+    private final Map<String, String> grades = new HashMap<>();
+
+    // Only controlled setters
+    public void setGrade(String courseCode, String letterGrade) {
+        if (courseCode == null || letterGrade == null) return;
+        grades.put(courseCode, letterGrade.toUpperCase());
+    }
+
+    public String getGrade(String courseCode) {
+        return grades.get(courseCode);
+    }
+
+    public Map<String, String> getAllGrades() {
+        return Collections.unmodifiableMap(grades);
+    }
+
+    public boolean hasGrades() {
+        return !grades.isEmpty();
+    }
+
+    public void clear() { grades.clear(); }
+}
