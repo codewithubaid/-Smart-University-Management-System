@@ -1,7 +1,0 @@
-package university.interfaces;
-
-public interface Payable {
-    void processPayment(double amount);
-    void generateInvoice();
-    double getFinancialSummary();
-}
