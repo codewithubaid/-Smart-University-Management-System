@@ -5,7 +5,7 @@ public class AssistantProfessor extends Faculty {
         super(id, name, email, phone, department, salary);
     }
 
-    @Override
+
     public String getRole() {
         return "Assistant Professor";
     }

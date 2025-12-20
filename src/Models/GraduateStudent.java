@@ -10,12 +10,12 @@ public class GraduateStudent extends Student {
 
     public String getAdvisorId() { return advisorId; }
 
-    @Override
+
     public void register() {
         System.out.println("Graduate student " + getName() + " registered under advisor " + advisorId);
     }
 
-    @Override
+
     public String getRole() {
         return "Graduate Student";
     }

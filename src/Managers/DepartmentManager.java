@@ -4,9 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import Models.*;
 
-// Simplified: This manager is not used in the basic system
-// For beginners, departments are not required
 public class DepartmentManager {
+    // Storing departments as Strings for the simplified version
     private List<String> departments = new ArrayList<>();
 
     public void createDepartment(String code, String name) {
@@ -19,9 +18,5 @@ public class DepartmentManager {
         for (String d : departments) {
             System.out.println("  " + d);
         }
-    }
-}
-
-        for (Department d : departments) System.out.println(d);
     }
 }

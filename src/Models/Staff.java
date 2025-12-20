@@ -25,22 +25,22 @@ public class Staff extends Person implements Payable {
         return "Staff payslip for " + getName();
     }
 
-    @Override
+
     public String getFinancialSummary() {
         return "Staff salary: " + salary;
     }
 
-    @Override
+
     public void register() {
         System.out.println("Staff " + getName() + " registered as " + position);
     }
 
-    @Override
+
     public void login() {
         System.out.println("Staff " + getName() + " logged in.");
     }
 
-    @Override
+
     public String getRole() {
         return "Staff";
     }
